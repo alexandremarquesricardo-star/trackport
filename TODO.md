@@ -1,7 +1,7 @@
 # TrackPort — TODO
 
 > Living plan. Update as iterations land.
-> Last updated: 2026-05-13 (v0.1.1 shipped; launch-prep complete; waiting on GitHub Sponsors approval before HN/Reddit posts)
+> Last updated: 2026-12-07 (Sponsors approved — launch unblocked; OG card + static perf fixes on site; v0.1.1 at 31 installer downloads)
 
 ---
 
@@ -228,15 +228,19 @@ compatible with publishing type` — because it tried to push vX.Y.Z
 
 ## Launch — gated on external systems
 
-Everything we can build for the first public posts is on `main`. The launch
-itself is paused on one external dependency: GitHub Sponsors approval.
+Everything we can build for the first public posts is on `main`.
 
-### Pending
+- ✅ **GitHub Sponsors profile approved** — listing is public (confirmed
+  2026-12-07 via the GraphQL API). The launch is no longer blocked.
 
-- **GitHub Sponsors profile approval** (submitted 2026-05-13, typical
-  24–48h). Until it goes live, the in-site and in-README `Sponsor` links
-  resolve to a "pending" page instead of a real profile. The link is
-  shipped anyway — graceful state, not broken.
+### Organic traction so far (as of 2026-12-07, no promotion yet)
+
+- v0.1.1: 21 × Windows `Setup.exe`, 10 × Mac `.dmg` (31 installer downloads;
+  some are our own smoke tests). v0.1.0: 2 × `Setup.exe`.
+- `latest.yml` fetched 7×, `latest-mac.yml` 3× — the auto-updater checks
+  from installed copies, so real people are running it.
+- Check again with:
+  `gh api repos/alexandremarquesricardo-star/trackport/releases --jq '.[] | .tag_name, (.assets[] | "  \(.name) \(.download_count)")'`
 
 ### Once Sponsors is live — launch sequence (do not bundle into a single day)
 
@@ -310,10 +314,20 @@ The on-page metadata is in. What's still external:
 - ✅ `site/sitemap.xml` with the single canonical URL
 - ⏳ Submit to Google Search Console (verify via DNS TXT record at Cloudflare,
   since the domain is there) and Bing Webmaster Tools
-- ⏳ Design a proper 1200x630 OG card image (replaces `icon.png` as
-  `og:image`/`twitter:image`; promotes Twitter Card to `summary_large_image`)
-- ⏳ Run Lighthouse on the deployed site, fix anything red. Specifically watch
-  for: image dimensions on `icon.png`, font swap, contrast ratios
+- ✅ 1200x630 OG card: `site/og-image.png`, rendered from
+  `build/og-image.svg` via `npm run og`. Twitter Card is now
+  `summary_large_image`.
+- ✅ Static perf fixes for the known Lighthouse concerns: header/favicon use
+  `icon-64.png` (was the 126 KB 1024² `icon.png` shown at 28px),
+  apple-touch-icon uses `icon-256.png`, hero `demo.gif` has explicit
+  `width`/`height` (no layout shift) and is no longer `loading="lazy"` (it's
+  the above-the-fold LCP element). Fonts are system stack (no swap issue);
+  `--text-dim` on `--bg` is ~7:1 contrast.
+- ⏳ Actually run Lighthouse on the deployed site to confirm the scores
+  (couldn't be run from the agent session):
+  `npx lighthouse https://trackport.app/ --view`
+- ⏳ `demo.gif` is 1.4 MB — converting to an MP4/WebM `<video autoplay muted
+loop playsinline>` would cut it ~10× and is the biggest remaining perf win.
 
 Target: Lighthouse SEO score 100, perf >95.
 

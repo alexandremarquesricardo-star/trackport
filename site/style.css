@@ -137,6 +137,7 @@ main {
   display: block;
   max-width: 100%;
   width: 720px;
+  height: auto;
   margin: 28px auto;
   border-radius: 8px;
   border: 1px solid var(--border);
