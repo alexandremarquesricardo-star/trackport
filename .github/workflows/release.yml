@@ -25,7 +25,11 @@ env:
 jobs:
   windows:
     name: Windows installer
-    runs-on: windows-latest
+    # Pinned: windows-latest moved to the VS 2026 image, which the node-gyp
+    # bundled in app-builder-lib can't detect ("Could not find any Visual
+    # Studio installation"), so drivelist's native rebuild fails. windows-2025
+    # ships VS 2022. Revisit when electron-builder is upgraded.
+    runs-on: windows-2025
     timeout-minutes: 30
 
     steps:
