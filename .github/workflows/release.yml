@@ -1,7 +1,7 @@
 name: Release
 
 # Triggered by pushing a v-prefixed tag, e.g. `git tag v0.2.0 && git push --tags`.
-# The Windows build step uploads its installer to a draft GitHub Release;
+# Windows, macOS and Linux jobs each upload their artifacts to a draft GitHub Release;
 # electron-builder's GH provider creates the draft on first artifact and
 # appends to it on subsequent platform jobs. Promote the draft to a real
 # release manually after smoke-testing the binaries.
@@ -30,10 +30,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -44,12 +44,12 @@ jobs:
       # ships 3.12+ by default, so without this the postinstall step blows
       # up before any build work happens.
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
       - name: Cache Electron download
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/AppData/Local/electron/Cache
           key: electron-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -122,10 +122,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -134,12 +134,12 @@ jobs:
       # ships Python 3.12+ by default; the bundled node-gyp inside
       # app-builder-lib still does `from distutils.version import StrictVersion`.
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
       - name: Cache Electron download
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/Library/Caches/electron
           key: electron-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
@@ -199,4 +199,53 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Same guard as the Windows job. See note there.
+          VITE_SPOTIFY_CLIENT_ID: ${{ secrets.VITE_SPOTIFY_CLIENT_ID }}
+
+  linux:
+    name: Linux AppImage
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Cache Electron download
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/electron
+          key: electron-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            electron-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint + format-check + tests
+        run: |
+          npm run lint
+          npm run format:check
+          npm test
+          npm run typecheck
+
+      - name: Bundle app (electron-vite)
+        # See the matching step in the Windows job.
+        run: npx electron-vite build
+        env:
+          VITE_SPOTIFY_CLIENT_ID: ${{ secrets.VITE_SPOTIFY_CLIENT_ID }}
+
+      - name: Build + publish Linux AppImage
+        # x64 AppImage per electron-builder.yml, plus the latest-linux.yml
+        # auto-update sidecar. No signing on Linux. The site's download
+        # button already matches *.AppImage assets, so it lights up as
+        # soon as a release carries one.
+        run: npx electron-builder --linux --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VITE_SPOTIFY_CLIENT_ID: ${{ secrets.VITE_SPOTIFY_CLIENT_ID }}

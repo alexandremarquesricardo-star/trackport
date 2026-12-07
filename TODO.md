@@ -261,15 +261,20 @@ Everything we can build for the first public posts is on `main`.
 - Cold-email 5–10 niche YouTubers who've reviewed Shokz OpenSwim / FINIS
   Duo. Template in chat history. Expect 1-in-10 reply.
 
-### v0.1.2 — cut when there's enough to justify
+### v0.1.2 — ready to cut (recommended before the HN post)
 
-Three improvements already on `main` that aren't in v0.1.1: the in-app
-sync-error translator, the Help → Troubleshooting menu, and the FUNDING.yml
+On `main` but not in v0.1.1:
 
-- Sponsor link. None are urgent on their own. Bundle with whatever drops
-  during the launch cycle (user-reported bugs, support email patterns) and
-  tag when the cumulative diff feels meaningful. Follow the **Cutting a new
-  release** procedure above — both gotchas captured.
+- In-app sync-error translator + Help → Troubleshooting menu
+- FUNDING.yml / Sponsor link
+- **First Linux AppImage.** The release workflow now has a `linux` job
+  (ubuntu-latest, x64 AppImage + `latest-linux.yml`). The site and its meta
+  tags already advertise Linux and the download button matches
+  `*.AppImage`, so until a release carries one, Linux visitors fall back
+  to the Releases page. The job is untested until the first tag — check its
+  log on the v0.1.2 run.
+
+Follow the **Cutting a new release** procedure above — both gotchas captured.
 
 ---
 
@@ -319,15 +324,16 @@ The on-page metadata is in. What's still external:
   `summary_large_image`.
 - ✅ Static perf fixes for the known Lighthouse concerns: header/favicon use
   `icon-64.png` (was the 126 KB 1024² `icon.png` shown at 28px),
-  apple-touch-icon uses `icon-256.png`, hero `demo.gif` has explicit
-  `width`/`height` (no layout shift) and is no longer `loading="lazy"` (it's
-  the above-the-fold LCP element). Fonts are system stack (no swap issue);
-  `--text-dim` on `--bg` is ~7:1 contrast.
+  apple-touch-icon uses `icon-256.png`. Fonts are system stack (no swap
+  issue); `--text-dim` on `--bg` is ~7:1 contrast.
+- ✅ Hero demo is now `site/demo.mp4` (152 KB, H.264, faststart) in a
+  `<video autoplay muted loop playsinline>` with explicit dimensions and a
+  `demo-poster.webp` poster — was the 1.4 MB `demo.gif` (kept only for the
+  README, since GitHub doesn't autoplay video inline). Re-encode with:
+  `ffmpeg -i site/demo.gif -movflags +faststart -pix_fmt yuv420p -vf "scale=trunc(iw/2)*2:trunc(ih/2)*2" -c:v libx264 -crf 26 -preset slow -an site/demo.mp4`
 - ⏳ Actually run Lighthouse on the deployed site to confirm the scores
   (couldn't be run from the agent session):
   `npx lighthouse https://trackport.app/ --view`
-- ⏳ `demo.gif` is 1.4 MB — converting to an MP4/WebM `<video autoplay muted
-loop playsinline>` would cut it ~10× and is the biggest remaining perf win.
 
 Target: Lighthouse SEO score 100, perf >95.
 
