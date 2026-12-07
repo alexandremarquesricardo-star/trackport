@@ -6,7 +6,7 @@
 
 ![TrackPort demo](site/demo.gif)
 
-**Download:** [trackport.app](https://trackport.app) · **Windows + macOS · Linux soon**
+**Download:** [trackport.app](https://trackport.app) · **Windows · macOS · Linux**
 
 TrackPort is a cross-platform tool that bridges your personal audio library to offline playback devices — swim headphones (Shokz OpenSwim, FINIS Duo, H2O Audio), USB MP3 players, and similar gear that needs files on disk rather than streams.
 
@@ -41,8 +41,8 @@ TrackPort is the first app to treat the **transfer event** as a first-class prod
 Pre-built installers ship via [GitHub Releases](https://github.com/alexandremarquesricardo-star/trackport/releases).
 
 - **Windows:** download `TrackPort-X.Y.Z-x64-Setup.exe` and run. Until code signing is configured, Microsoft SmartScreen will flag the installer as "unrecognized" — click **More info** → **Run anyway**. The app auto-updates from subsequent releases.
-- **macOS:** download `TrackPort-X.Y.Z-{arm64,x64}.dmg`. Until notarization is configured, you'll need to right-click → Open the first time to bypass Gatekeeper.
-- **Linux:** download the AppImage, `chmod +x` it, run.
+- **macOS:** download `TrackPort-X.Y.Z-universal.dmg` (Apple Silicon + Intel). Until notarization is configured, you'll need to right-click → Open the first time to bypass Gatekeeper.
+- **Linux:** download `TrackPort-X.Y.Z-x86_64.AppImage`, `chmod +x` it, run.
 
 ## Development
 
