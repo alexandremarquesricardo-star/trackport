@@ -25,10 +25,10 @@ env:
 jobs:
   windows:
     name: Windows installer
-    # Pinned to windows-2025 (VS 2022). node-gyp 9 (bundled via
-    # app-builder-lib) couldn't detect VS on these images; package.json now
-    # overrides node-gyp to ^12. Try windows-latest again once CI's
-    # windows-native job has proven the override there.
+    # Pinned to windows-2025 (VS 2022). electron-builder 25's node-gyp 9
+    # couldn't detect VS on these images; electron-builder 26 brings
+    # node-gyp 12. Try windows-latest again once CI's windows-native job
+    # has been green on it.
     runs-on: windows-2025
     timeout-minutes: 30
 
