@@ -153,6 +153,15 @@ function expandHashTarget() {
 }
 window.addEventListener("hashchange", expandHashTarget);
 
+// Count sponsor-link clicks per placement (header / hero / section / footer)
+// in Plausible, so we can see which spot actually converts.
+document.addEventListener("click", (e) => {
+  const link = e.target instanceof Element ? e.target.closest("[data-sponsor]") : null;
+  if (link && typeof window.plausible === "function") {
+    window.plausible("Sponsor Click", { props: { location: link.dataset.sponsor } });
+  }
+});
+
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", () => {
     init();
