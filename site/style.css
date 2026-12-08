@@ -6,6 +6,9 @@
   --accent: #5b8cff;
   --accent-hover: #7aa2ff;
   --border: #262932;
+  --sponsor: #ea4aaa;
+  --sponsor-bg: rgba(234, 74, 170, 0.08);
+  --sponsor-border: rgba(234, 74, 170, 0.4);
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
 }
 
@@ -205,6 +208,103 @@ main {
   margin: 0;
   font-size: 14px;
   color: var(--text-dim);
+}
+
+/* Sponsor — header pill, hero line, mid-page section */
+.heart {
+  color: var(--sponsor);
+}
+.btn-sponsor {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid var(--sponsor-border);
+  border-radius: 999px;
+  background: var(--bg-raised);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: var(--shadow);
+  transition:
+    border-color 120ms ease,
+    background 120ms ease;
+}
+.btn-sponsor:hover {
+  border-color: var(--sponsor);
+  background: var(--sponsor-bg);
+  color: var(--text);
+  text-decoration: none;
+}
+.btn-sponsor--large {
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.hero-sponsor {
+  margin: 28px 0 0;
+  font-size: 14px;
+  color: var(--text-dim);
+}
+.hero-sponsor a {
+  color: var(--text);
+  font-weight: 500;
+}
+.hero-sponsor a:hover {
+  color: var(--text);
+}
+
+.sponsor {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 32px;
+  margin: 0 0 56px;
+  padding: 32px;
+  background: linear-gradient(135deg, var(--sponsor-bg), var(--bg-raised) 60%);
+  border: 1px solid var(--sponsor-border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+.sponsor h2 {
+  font-size: 22px;
+  margin: 0 0 10px;
+}
+.sponsor p,
+.sponsor li {
+  font-size: 15px;
+  color: var(--text-dim);
+}
+.sponsor p {
+  margin: 0 0 10px;
+}
+.sponsor ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.sponsor li {
+  margin-bottom: 4px;
+}
+.sponsor li strong {
+  color: var(--text);
+  font-weight: 500;
+}
+.sponsor__cta {
+  text-align: center;
+}
+.sponsor__note {
+  margin: 10px 0 0 !important;
+  font-size: 13px !important;
+}
+@media (max-width: 640px) {
+  .sponsor {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+  .topbar {
+    padding: 14px 20px;
+  }
 }
 
 .install-notes {
