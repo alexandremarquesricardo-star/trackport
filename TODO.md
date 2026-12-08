@@ -1,11 +1,13 @@
 # TrackPort — TODO
 
 > Living plan. Update as iterations land.
-> Last updated: 2026-12-07 (Sponsors approved — launch unblocked; OG card + static perf fixes on site; v0.1.1 at 31 installer downloads)
+> Last updated: 2026-12-08 (v0.1.4 shipped on Windows, macOS and Linux; sponsor made visible on the site; launch posts are next)
 
 ---
 
 ## Where we are
+
+**Update 2026-12-08:** v0.1.4 is the Latest release — Windows Setup.exe, universal DMG and the first Linux AppImage, built on electron-builder 26 (PR #1). v0.1.2/v0.1.3 were Linux-only drafts and are deleted. The paragraph below is the v0.1.1 snapshot.
 
 **Status:** v0.1.1 shipped — Win NSIS + Mac universal DMG live on GitHub Releases, trackport.app download buttons auto-fill via the GitHub API and route straight to the asset (no GitHub navigation on the user path). Repo is **public** under MIT. Support inbox `hello@trackport.app` wired via Cloudflare Email Routing → Gmail (inbound) + Resend SMTP (outbound). Site has a 6-entry Troubleshooting FAQ + a discreet Sponsor postscript. **In-app side, queued for v0.1.2:** a sync-error translator that turns raw `EPERM`/`EACCES`/etc. into friendly messages with "Why? →" deep-links into the matching FAQ entry, plus a native Help → Troubleshooting menu. 49 commits on `main`. **Spotify matcher arc 4/4 + Path B (PKCE pivot) + Path C (paste-list fallback) complete, smoke-tested end-to-end.** PKCE auth round-trips cleanly. The matcher's Spotify URL path is silently gated by Spotify Premium on the developer's account (`iamricardojam`) — every playlist endpoint returns 403 without it, including the dev's own playlists. **Decision: don't subscribe.** Ship the wall, let the in-app diagnostic surface Spotify's exact reason, point users at the Paste-track-list mode as the no-friction working path. See [memory: Spotify Premium gate](../../C:/Users/rimarques/.claude/projects/d--VisualStudioCode-TrackPort/memory/project_spotify_premium_gate.md).
 
@@ -261,20 +263,16 @@ Everything we can build for the first public posts is on `main`.
 - Cold-email 5–10 niche YouTubers who've reviewed Shokz OpenSwim / FINIS
   Duo. Template in chat history. Expect 1-in-10 reply.
 
-### v0.1.2 — ready to cut (recommended before the HN post)
+### ✅ v0.1.2 work — shipped in v0.1.4 (2026-12-08)
 
-On `main` but not in v0.1.1:
+Error translator + Troubleshooting menu, Sponsor link, and the first Linux AppImage are all in v0.1.4. The Linux job worked first time.
 
-- In-app sync-error translator + Help → Troubleshooting menu
-- FUNDING.yml / Sponsor link
-- **First Linux AppImage.** The release workflow now has a `linux` job
-  (ubuntu-latest, x64 AppImage + `latest-linux.yml`). The site and its meta
-  tags already advertise Linux and the download button matches
-  `*.AppImage`, so until a release carries one, Linux visitors fall back
-  to the Releases page. The job is untested until the first tag — check its
-  log on the v0.1.2 run.
+### Awesome lists
 
-Follow the **Cutting a new release** procedure above — both gotchas captured.
+- `luong-komorebi/Awesome-Linux-Software` was archived in May 2026 (the maintainer cited
+  self-promotion PRs). Maintained forks: `DimitrisPa/Awesome-Linux-Software` (56★),
+  `FabioLolix/Awesome-Linux-Software` (19★) — submit only if it feels right.
+- `awesome-electron` needs ≥100 stars.
 
 ---
 
