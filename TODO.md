@@ -228,6 +228,18 @@ compatible with publishing type` — because it tried to push vX.Y.Z
 > failed run. Check this any time the repo's visibility was recently
 > changed.
 
+> ⚠️ **Gotcha 3: never override `node-gyp` to ≥10 under electron-builder 25**
+> (learned 2026-12-08). `@electron/rebuild` 3 waits for a callback that
+> node-gyp ≥10 never calls, so `npm ci` hangs silently until the job times
+> out. We're on electron-builder 26 (`@electron/rebuild` 4, node-gyp 12),
+> which also fixed Windows runners not finding Visual Studio. The CI
+> `native rebuild (windows)` job catches regressions. This machine has no
+> Python, so `install-app-deps` can't run locally — rely on CI.
+
+> ℹ️ Tags must be pushed **after** the bump commit is on `main`, and a
+> failed draft is cheaper to abandon than to force-move a tag: cut the
+> next patch version instead (that's why v0.1.2/v0.1.3 never shipped).
+
 ## Launch — gated on external systems
 
 Everything we can build for the first public posts is on `main`.
@@ -235,31 +247,46 @@ Everything we can build for the first public posts is on `main`.
 - ✅ **GitHub Sponsors profile approved** — listing is public (confirmed
   2026-12-07 via the GraphQL API). The launch is no longer blocked.
 
-### Organic traction so far (as of 2026-12-07, no promotion yet)
+- ✅ **v0.1.4 live on all three platforms** (2026-12-08) — the launch can
+  advertise Windows, macOS and Linux downloads.
+- ✅ **Sponsor visible on the site** (PR #2): header pill, hero line,
+  "Keep TrackPort free" section. Clicks fire a Plausible `Sponsor Click`
+  event with `location` = header / hero / section / footer.
 
-- v0.1.1: 21 × Windows `Setup.exe`, 10 × Mac `.dmg` (31 installer downloads;
-  some are our own smoke tests). v0.1.0: 2 × `Setup.exe`.
-- `latest.yml` fetched 7×, `latest-mac.yml` 3× — the auto-updater checks
+### Organic traction so far (as of 2026-12-08, no promotion yet)
+
+- v0.1.1: 22 × Windows `Setup.exe`, 11 × Mac `.dmg` (33 installer downloads;
+  some are our own smoke tests). v0.1.0: 3 × `Setup.exe`.
+- `latest.yml` fetched 8×, `latest-mac.yml` 4× — the auto-updater checks
   from installed copies, so real people are running it.
+- v0.1.4 baseline on release day: 2 × `Setup.exe`, 1 × `.dmg`,
+  1 × `.AppImage` (mostly smoke tests).
 - Check again with:
   `gh api repos/alexandremarquesricardo-star/trackport/releases --jq '.[] | .tag_name, (.assets[] | "  \(.name) \(.download_count)")'`
 
-### Once Sponsors is live — launch sequence (do not bundle into a single day)
+### ⏭️ NEXT — launch sequence (do not bundle into a single day)
 
-1. **Show HN post.** Draft + title queued (see chat history if needed; the
-   technical hook is the Shokz transmission-time fsync trick + the PKCE
-   Spotify story). Submit Tuesday or Wednesday morning ET (~14:00 UTC) for
-   maximum window. Be present for the first 3 hours to answer comments.
-2. **r/Shokz post the day after.** Smaller niche audience, no time-window
-   bonus — pick a weekday morning Lisbon time. Same engagement rule: be
-   responsive for first hours.
+0. **Before posting:** in Plausible, add `Sponsor Click` as a custom event
+   goal (with the `location` property) so launch-day clicks are counted.
+1. **Show HN post — target Wed 2026-12-09, ~14:00 UTC.** Drafts in
+   `docs/launch-kit.md` (technical hook: the Shokz transmission-time fsync
+   trick + the PKCE Spotify story). Tue/Wed morning ET gives the best
+   window. Be present for the first 3 hours to answer comments.
+2. **r/Shokz post the day after — target Thu 2026-12-10.** Smaller niche
+   audience, no time-window bonus — weekday morning Lisbon time. Same
+   engagement rule: be responsive for the first hours.
+3. **After both:** re-run the download-count command above and compare
+   with the 2026-12-08 baseline; check Plausible for sponsor clicks by
+   placement.
 
 ### Then — passive discoverability work
 
 - Submit `site/sitemap.xml` to Google Search Console (DNS-TXT verify via
   Cloudflare) and Bing Webmaster Tools
+- Run Lighthouse on the deployed site (see SEO section below)
 - Submit a PR to `awesome-electron-apps` and `awesome-foss` listing
-  TrackPort. Permanent backlinks, ~30 min each.
+  TrackPort. Permanent backlinks, ~30 min each. Check each list is still
+  maintained first (Awesome-Linux-Software turned out to be archived).
 - Cold-email 5–10 niche YouTubers who've reviewed Shokz OpenSwim / FINIS
   Duo. Template in chat history. Expect 1-in-10 reply.
 
@@ -287,10 +314,9 @@ removed). On hold pending that decision.
 
 ## Open follow-ups (other items, lower priority)
 
-### Rotate Spotify Client Secret
+### Rotate Spotify Client Secret — decided: not doing it (2026-12-08)
 
-The current secret was pasted into chat during Railway setup, so it sits
-in the conversation transcript. Rotate before the project sees real users:
+Kept for reference only. The steps, if that decision is ever revisited:
 
 1. Spotify Dashboard → trackport app → Settings → "Rotate client secret"
 2. Copy the new secret
