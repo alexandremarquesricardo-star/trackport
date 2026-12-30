@@ -1,8 +1,7 @@
 # Launch kit
 
 Copy-paste material and click-by-click steps for the launch tasks only a
-human can do. Order: Search Console → Bing → Lighthouse → Show HN → r/Shokz
-(the day after HN).
+human can do. Order: Search Console → Bing → Lighthouse → Show HN.
 
 ---
 
@@ -44,7 +43,7 @@ Target: SEO 100, performance > 95. Paste anything red back to Claude.
 
 ## 4. Show HN
 
-**When:** Tuesday or Wednesday, ~14:00 UTC (9 am ET). Block the next 3 hours
+**When:** Wednesday 6 January 2027, ~14:00 UTC (9 am ET). Block the next 3 hours
 to answer comments — replies in the first hour matter most.
 
 **Where:** <https://news.ycombinator.com/submit>
@@ -87,42 +86,3 @@ own a device whose quirks I should add a profile for.
 
 Code: https://github.com/alexandremarquesricardo-star/trackport
 ```
-
----
-
-## 5. r/Shokz (the day after HN)
-
-**When:** weekday morning, Lisbon time. Check the subreddit rules in the
-sidebar first; if self-promotion needs a flair, use it.
-
-**Where:** <https://www.reddit.com/r/Shokz/submit>
-
-**Title:**
-
-```
-I built a free app that fixes OpenSwim playing songs in the wrong order
-```
-
-**Body:**
-
-```
-If you've ever loaded an album onto your OpenSwim and had it play shuffled
-even with 01-, 02- filenames — it's because the OpenSwim plays files in the
-order they were copied, not by name.
-
-I got tired of that and wrote TrackPort, a free, open-source desktop app
-(Windows / Mac / Linux) that copies your music one file at a time, in the
-order you choose, so the headphones play it back correctly. It also skips
-formats the OpenSwim can't play and trims your selection to fit when your
-library is bigger than the 4 GB.
-
-Plug in → pick the device → Sync library → Copy.
-
-https://trackport.app
-
-No account, no ads, no subscription. Feedback very welcome — especially
-from OpenSwim Pro owners, since I've mostly tested on the original.
-```
-
-> Before posting, double-check the "mostly tested on the original" line is
-> true for you, and edit if not.

@@ -1,7 +1,7 @@
 # TrackPort — TODO
 
 > Living plan. Update as iterations land.
-> Last updated: 2026-12-08 (v0.1.4 shipped on Windows, macOS and Linux; sponsor made visible on the site; launch posts are next)
+> Last updated: 2026-12-30 (v0.1.4 at 56 installer downloads with no launch post yet; Show HN moved to 6 January; r/Shokz and the Plausible goal dropped)
 
 ---
 
@@ -253,7 +253,7 @@ Everything we can build for the first public posts is on `main`.
   "Keep TrackPort free" section. Clicks fire a Plausible `Sponsor Click`
   event with `location` = header / hero / section / footer.
 
-### Organic traction so far (as of 2026-12-08, no promotion yet)
+### Organic traction so far (as of 2026-12-30, no Show HN yet)
 
 - v0.1.1: 22 × Windows `Setup.exe`, 11 × Mac `.dmg` (33 installer downloads;
   some are our own smoke tests). v0.1.0: 3 × `Setup.exe`.
@@ -261,23 +261,23 @@ Everything we can build for the first public posts is on `main`.
   from installed copies, so real people are running it.
 - v0.1.4 baseline on release day: 2 × `Setup.exe`, 1 × `.dmg`,
   1 × `.AppImage` (mostly smoke tests).
+- v0.1.4 on 2026-12-30: 31 × `Setup.exe`, 7 × `.dmg`, 18 × `.AppImage`
+  (56 total, up from 4; includes any auto-updates and bots). 0 stars, no
+  issues.
 - Check again with:
   `gh api repos/alexandremarquesricardo-star/trackport/releases --jq '.[] | .tag_name, (.assets[] | "  \(.name) \(.download_count)")'`
 
-### ⏭️ NEXT — launch sequence (do not bundle into a single day)
+### ⏭️ NEXT — launch
 
-0. **Before posting:** in Plausible, add `Sponsor Click` as a custom event
-   goal (with the `location` property) so launch-day clicks are counted.
-1. **Show HN post — target Wed 2026-12-09, ~14:00 UTC.** Drafts in
+1. **Show HN post — target Wed 2027-01-06, ~14:00 UTC.** (The original
+   2026-12-09 date passed without a post.) Drafts in
    `docs/launch-kit.md` (technical hook: the Shokz transmission-time fsync
    trick + the PKCE Spotify story). Tue/Wed morning ET gives the best
    window. Be present for the first 3 hours to answer comments.
-2. **r/Shokz post the day after — target Thu 2026-12-10.** Smaller niche
-   audience, no time-window bonus — weekday morning Lisbon time. Same
-   engagement rule: be responsive for the first hours.
-3. **After both:** re-run the download-count command above and compare
-   with the 2026-12-08 baseline; check Plausible for sponsor clicks by
-   placement.
+2. **After:** re-run the download-count command above and compare with the
+   2026-12-30 numbers.
+
+Dropped 2026-12-30: the r/Shokz post and the Plausible `Sponsor Click` goal.
 
 ### Then — passive discoverability work
 
