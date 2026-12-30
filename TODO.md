@@ -300,29 +300,29 @@ Show HN: TrackPort – Sync music to swim headphones and USB MP3 players
 **First comment:**
 
 ```
-Hi HN — I swim with Shokz OpenSwim bone-conduction headphones. They show up
-as a USB drive, you drag MP3s on, done. Except the playback order was always
-wrong, and the usual "rename files 01_, 02_" advice didn't help.
+I swim with Shokz OpenSwim headphones. You load them like a USB stick, but my
+albums kept playing in the wrong order. Renaming the files to 01, 02, 03
+didn't fix it.
 
-It turns out the OpenSwim plays files in the order they were *written* to the
-FAT filesystem, not by filename. If your OS copies files in parallel or the
-write cache reorders them, your album comes out shuffled. TrackPort copies one
-file at a time, fsyncs each one, and waits ~150 ms between files so each gets
-a distinct write timestamp. That way the device plays them in the order you
-picked.
+The reason is that the OpenSwim ignores filenames. It plays files in the order
+they were written to it, and a normal copy doesn't guarantee that order. So
+TrackPort copies one file at a time, does an fsync after each one, and waits
+about 150 ms before the next. It's slower than a normal copy, but the order
+stays right.
 
-The rest of the app is built around that one job: pick the device, sync your
-library, copy. It filters out formats the device can't play and "smart-fits"
-the selection when your library is bigger than the device.
+It also skips formats your device can't play, and helps you choose what to
+leave out when the music doesn't fit.
 
-There's also an experimental Spotify feature that matches a playlist's track
-list against your *local* files (metadata only, no downloading or DRM games).
-Spotify's API now gates playlist reads behind Premium on the developer
-account, so there's a paste-a-track-list fallback that needs no account.
+There is a Spotify feature that checks which songs of a playlist you already
+have as local files. It doesn't download anything. Spotify now wants the
+developer to have Premium for that API, and I don't, so for now you paste the
+track list as text instead.
 
-Electron + React + TypeScript, MIT licensed, Windows / macOS / Linux. No
-account, no telemetry in the app. Happy to answer anything — especially if you
-own a device whose quirks I should add a profile for.
+It's free and MIT licensed, built with Electron, and runs on Windows, macOS
+and Linux. No account, and the app doesn't track you.
+
+If you have another player with strange behaviour, tell me which one and what
+it does. I'd like to support more devices.
 
 Code: https://github.com/alexandremarquesricardo-star/trackport
 ```
