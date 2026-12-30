@@ -1,7 +1,7 @@
 # TrackPort — TODO
 
 > Living plan. Update as iterations land.
-> Last updated: 2026-12-30 (v0.1.4 at 56 installer downloads with no launch post yet; Show HN moved to 6 January; r/Shokz and the Plausible goal dropped)
+> Last updated: 2026-12-30 (v0.1.5 released on Windows, macOS and Linux; Show HN set for 6 January; r/Shokz and the Plausible goal dropped)
 
 ---
 
@@ -236,6 +236,10 @@ compatible with publishing type` — because it tried to push vX.Y.Z
 > `native rebuild (windows)` job catches regressions. This machine has no
 > Python, so `install-app-deps` can't run locally — rely on CI.
 
+> ℹ️ If a platform job is cancelled with "not acquired by Runner", GitHub had
+> no machine free (macOS, 2026-12-30). Keep the draft and re-run only that job
+> with `gh run rerun <run-id> --failed`; publish once the `.dmg` is in it.
+
 > ℹ️ Tags must be pushed **after** the bump commit is on `main`, and a
 > failed draft is cheaper to abandon than to force-move a tag: cut the
 > next patch version instead (that's why v0.1.2/v0.1.3 never shipped).
@@ -249,6 +253,8 @@ Everything we can build for the first public posts is on `main`.
 
 - ✅ **v0.1.4 live on all three platforms** (2026-12-08) — the launch can
   advertise Windows, macOS and Linux downloads.
+- ✅ **v0.1.5 live on all three platforms** (2026-12-30) — post-sync support
+  line (PR #3) and the real version number in the header (PR #4).
 - ✅ **Sponsor visible on the site** (PR #2): header pill, hero line,
   "Keep TrackPort free" section. Clicks fire a Plausible `Sponsor Click`
   event with `location` = header / hero / section / footer.
