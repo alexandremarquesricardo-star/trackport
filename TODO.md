@@ -285,6 +285,48 @@ Everything we can build for the first public posts is on `main`.
 
 Dropped 2026-12-30: the r/Shokz post and the Plausible `Sponsor Click` goal.
 
+#### Show HN text (ready to paste)
+
+Same text as `docs/launch-kit.md`; if you edit one, edit the other. Submit at
+<https://news.ycombinator.com/submit> with URL `https://trackport.app` and the
+text field empty, then post the comment straight away.
+
+**Title:**
+
+```
+Show HN: TrackPort – Sync music to swim headphones and USB MP3 players
+```
+
+**First comment:**
+
+```
+Hi HN — I swim with Shokz OpenSwim bone-conduction headphones. They show up
+as a USB drive, you drag MP3s on, done. Except the playback order was always
+wrong, and the usual "rename files 01_, 02_" advice didn't help.
+
+It turns out the OpenSwim plays files in the order they were *written* to the
+FAT filesystem, not by filename. If your OS copies files in parallel or the
+write cache reorders them, your album comes out shuffled. TrackPort copies one
+file at a time, fsyncs each one, and waits ~150 ms between files so each gets
+a distinct write timestamp. That way the device plays them in the order you
+picked.
+
+The rest of the app is built around that one job: pick the device, sync your
+library, copy. It filters out formats the device can't play and "smart-fits"
+the selection when your library is bigger than the device.
+
+There's also an experimental Spotify feature that matches a playlist's track
+list against your *local* files (metadata only, no downloading or DRM games).
+Spotify's API now gates playlist reads behind Premium on the developer
+account, so there's a paste-a-track-list fallback that needs no account.
+
+Electron + React + TypeScript, MIT licensed, Windows / macOS / Linux. No
+account, no telemetry in the app. Happy to answer anything — especially if you
+own a device whose quirks I should add a profile for.
+
+Code: https://github.com/alexandremarquesricardo-star/trackport
+```
+
 ### Then — passive discoverability work
 
 - Submit `site/sitemap.xml` to Google Search Console (DNS-TXT verify via
