@@ -11,4 +11,8 @@ export interface PreferencesApi {
   getDeviceProfile: (deviceId: string) => Promise<string | null>;
   /** Persists the user's profile choice for a specific device. */
   setDeviceProfile: (deviceId: string, profileId: string) => Promise<void>;
+  /** Whether the user has permanently hidden the post-sync support line. */
+  isSupportLineDismissed: () => Promise<boolean>;
+  /** Permanently hides the post-sync support line. */
+  dismissSupportLine: () => Promise<void>;
 }

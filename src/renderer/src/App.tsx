@@ -6,6 +6,7 @@ import { useFolderDrop } from "./hooks/useFolderDrop";
 import { useLibrary } from "./hooks/useLibrary";
 import { useSpotifyAuth } from "./hooks/useSpotifyAuth";
 import { useSpotifyMatch } from "./hooks/useSpotifyMatch";
+import { useSupportLine } from "./hooks/useSupportLine";
 import { useSync } from "./hooks/useSync";
 import { useUpdater } from "./hooks/useUpdater";
 import { BrandMark } from "./components/BrandMark";
@@ -24,6 +25,7 @@ export function App(): JSX.Element {
   const { devices, loading, error } = useDevices();
   const lib = useLibrary();
   const sync = useSync();
+  const supportLine = useSupportLine();
   const updater = useUpdater();
   const spotifyAuth = useSpotifyAuth();
   const spotifyMatch = useSpotifyMatch();
@@ -123,6 +125,8 @@ export function App(): JSX.Element {
         onClose={sync.close}
         onApplyFit={sync.applyFit}
         onSetWipeDevice={sync.setWipeDevice}
+        supportLineDismissed={supportLine.dismissed}
+        onDismissSupportLine={supportLine.dismiss}
       />
 
       <SpotifyMatchDialog

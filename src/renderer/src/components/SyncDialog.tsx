@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import "./SyncDialog.css";
 import { computeFitSuggestions, type FitStrategyId, type FitSuggestion } from "../../../shared/fit";
+import { SPONSOR_URL, shouldShowSupportLine } from "../../../shared/support";
 import { useDialogShortcuts } from "../hooks/useDialogShortcuts";
 import type { SyncState } from "../hooks/useSync";
 
@@ -13,6 +14,8 @@ interface Props {
   onClose: () => void;
   onApplyFit: (strategy: FitStrategyId) => void;
   onSetWipeDevice: (wipe: boolean) => void;
+  supportLineDismissed: boolean;
+  onDismissSupportLine: () => void;
 }
 
 export function SyncDialog({
@@ -22,6 +25,8 @@ export function SyncDialog({
   onClose,
   onApplyFit,
   onSetWipeDevice,
+  supportLineDismissed,
+  onDismissSupportLine,
 }: Props): JSX.Element | null {
   const containerRef = useRef<HTMLDivElement>(null);
   const open = state.phase !== "idle" && state.phase !== "picking";
@@ -73,7 +78,14 @@ export function SyncDialog({
           />
         )}
         {phase === "copying" && <CopyingView state={state} onCancel={onCancel} />}
-        {phase === "done" && <DoneView state={state} onClose={onClose} />}
+        {phase === "done" && (
+          <DoneView
+            state={state}
+            onClose={onClose}
+            supportLineDismissed={supportLineDismissed}
+            onDismissSupportLine={onDismissSupportLine}
+          />
+        )}
         {phase === "error" && <ErrorView state={state} onClose={onClose} />}
       </div>
     </div>
@@ -444,10 +456,20 @@ function CopyingView({
 function DoneView({
   state,
   onClose,
+  supportLineDismissed,
+  onDismissSupportLine,
 }: {
   state: Extract<SyncState, { phase: "done" }>;
   onClose: () => void;
+  supportLineDismissed: boolean;
+  onDismissSupportLine: () => void;
 }): JSX.Element {
+  const doneRef = useRef<HTMLButtonElement>(null);
+  const showSupportLine = shouldShowSupportLine({
+    copiedCount: state.copiedCount,
+    failedCount: state.failedCount,
+    dismissed: supportLineDismissed,
+  });
   const hasFailures = state.failedCount > 0;
   const titleClass = hasFailures
     ? "sync-dialog__title sync-dialog__title--warn"
@@ -503,8 +525,19 @@ function DoneView({
         </details>
       )}
 
+      {showSupportLine && (
+        <SupportLine
+          onDismiss={() => {
+            onDismissSupportLine();
+            // The dismiss button is about to unmount; keep focus in the dialog.
+            doneRef.current?.focus();
+          }}
+        />
+      )}
+
       <div className="sync-dialog__actions">
         <button
+          ref={doneRef}
           className="sync-dialog__btn sync-dialog__btn--primary"
           type="button"
           onClick={onClose}
@@ -513,6 +546,34 @@ function DoneView({
         </button>
       </div>
     </>
+  );
+}
+
+function SupportLine({ onDismiss }: { onDismiss: () => void }): JSX.Element {
+  return (
+    <div className="sync-dialog__support">
+      <span>
+        TrackPort is free. If it helped,{" "}
+        <button
+          type="button"
+          className="sync-dialog__support-link"
+          onClick={() => {
+            void window.api.files.openExternalUrl(SPONSOR_URL);
+          }}
+        >
+          you can support it →
+        </button>
+      </span>
+      <button
+        type="button"
+        className="sync-dialog__support-dismiss"
+        aria-label="Don't show this again"
+        title="Don't show this again"
+        onClick={onDismiss}
+      >
+        ✕
+      </button>
+    </div>
   );
 }
 
