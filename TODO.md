@@ -321,6 +321,10 @@ track list as text instead.
 It's free and MIT licensed, built with Electron, and runs on Windows, macOS
 and Linux. No account, and the app doesn't track you.
 
+The installers aren't signed yet because the certificates cost money, so
+Windows and macOS will show a warning. The code is public if you'd rather
+build it yourself.
+
 If you have another player with strange behaviour, tell me which one and what
 it does. I'd like to support more devices.
 
