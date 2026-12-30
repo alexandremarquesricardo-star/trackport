@@ -8,6 +8,9 @@ import type { SpotifyAuthState } from "../shared/spotify";
 import type { SyncPlan, SyncPlanId, SyncProgress } from "../shared/sync";
 import type { UpdateState } from "../shared/updater";
 
+/** The package.json version, injected at build time by electron.vite.config.ts. */
+declare const __APP_VERSION__: string;
+
 const DEVICES_LIST_CHANNEL = "devices:list";
 const DEVICES_CHANGED_CHANNEL = "devices:changed";
 const SHELL_OPEN_PATH = "shell:open-path";
@@ -38,7 +41,7 @@ const SPOTIFY_AUTH_DISCONNECT = "spotify-auth:disconnect";
 const SPOTIFY_AUTH_STATE_EVENT = "spotify-auth:state";
 
 const api: TrackPortApi = {
-  appVersion: "0.1.0",
+  appVersion: __APP_VERSION__,
   devices: {
     list: () => ipcRenderer.invoke(DEVICES_LIST_CHANNEL) as Promise<Device[]>,
     onChanged: (cb) => {
