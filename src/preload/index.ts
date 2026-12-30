@@ -20,6 +20,8 @@ const SYNC_CANCEL_PLAN = "sync:cancel-plan";
 const SYNC_PROGRESS = "sync:progress";
 const PREFS_GET_DEVICE_PROFILE = "prefs:get-device-profile";
 const PREFS_SET_DEVICE_PROFILE = "prefs:set-device-profile";
+const PREFS_IS_SUPPORT_LINE_DISMISSED = "prefs:is-support-line-dismissed";
+const PREFS_DISMISS_SUPPORT_LINE = "prefs:dismiss-support-line";
 const LIBRARY_GET = "library:get";
 const LIBRARY_ADD = "library:add";
 const LIBRARY_REMOVE = "library:remove";
@@ -70,6 +72,9 @@ const api: TrackPortApi = {
       ipcRenderer.invoke(PREFS_GET_DEVICE_PROFILE, deviceId) as Promise<string | null>,
     setDeviceProfile: (deviceId: string, profileId: string) =>
       ipcRenderer.invoke(PREFS_SET_DEVICE_PROFILE, deviceId, profileId) as Promise<void>,
+    isSupportLineDismissed: () =>
+      ipcRenderer.invoke(PREFS_IS_SUPPORT_LINE_DISMISSED) as Promise<boolean>,
+    dismissSupportLine: () => ipcRenderer.invoke(PREFS_DISMISS_SUPPORT_LINE) as Promise<void>,
   },
   library: {
     get: () => ipcRenderer.invoke(LIBRARY_GET) as Promise<Library | null>,

@@ -641,3 +641,43 @@
 .sync-dialog__progress--wiping .sync-dialog__progress-fill {
   background: linear-gradient(90deg, #fcd34d 0%, #fb923c 100%);
 }
+
+.sync-dialog__support {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 0;
+  font-size: 13px;
+  color: #9aa3b2;
+}
+
+.sync-dialog__support-link,
+.sync-dialog__support-dismiss {
+  background: transparent;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sync-dialog__support-link {
+  padding: 0;
+  color: #93c5fd;
+  font-weight: 500;
+}
+
+.sync-dialog__support-link:hover {
+  text-decoration: underline;
+}
+
+.sync-dialog__support-dismiss {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: #9aa3b2;
+}
+
+.sync-dialog__support-dismiss:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #e6e8ee;
+}

@@ -11,11 +11,13 @@ import { EMPTY_WINDOW_STATE, type Rect, type WindowState } from "../../shared/wi
 interface PreferencesShape {
   profilesByDeviceId: Record<string, string>;
   window: WindowState;
+  supportLineDismissed: boolean;
 }
 
 const EMPTY: PreferencesShape = {
   profilesByDeviceId: {},
   window: EMPTY_WINDOW_STATE,
+  supportLineDismissed: false,
 };
 const FILE_NAME = "preferences.json";
 const WRITE_DEBOUNCE_MS = 250;
@@ -33,6 +35,7 @@ export class PreferencesStore {
   private state: PreferencesShape = {
     profilesByDeviceId: {},
     window: { ...EMPTY_WINDOW_STATE },
+    supportLineDismissed: false,
   };
   private loaded = false;
   private writeTimer: NodeJS.Timeout | null = null;
@@ -65,6 +68,16 @@ export class PreferencesStore {
   setDeviceProfile(deviceId: string, profileId: string): void {
     if (this.state.profilesByDeviceId[deviceId] === profileId) return;
     this.state.profilesByDeviceId[deviceId] = profileId;
+    this.scheduleWrite();
+  }
+
+  isSupportLineDismissed(): boolean {
+    return this.state.supportLineDismissed;
+  }
+
+  dismissSupportLine(): void {
+    if (this.state.supportLineDismissed) return;
+    this.state.supportLineDismissed = true;
     this.scheduleWrite();
   }
 
@@ -136,6 +149,7 @@ function sanitise(input: unknown): PreferencesShape {
   return {
     profilesByDeviceId: sanitiseProfileMap(root.profilesByDeviceId),
     window: sanitiseWindowState(root.window),
+    supportLineDismissed: root.supportLineDismissed === true,
   };
 }
 
