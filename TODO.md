@@ -7,7 +7,9 @@
 
 ## Where we are
 
-**Update 2026-12-08:** v0.1.4 is the Latest release — Windows Setup.exe, universal DMG and the first Linux AppImage, built on electron-builder 26 (PR #1). v0.1.2/v0.1.3 were Linux-only drafts and are deleted. The paragraph below is the v0.1.1 snapshot.
+**Update 2026-12-30:** v0.1.5 is the Latest release on all three platforms (post-sync support line, correct version in the header). Next session: Show HN day, Wed 2027-01-06 — start at "NEXT — launch" below.
+
+**Update 2026-12-08:** v0.1.4 was released — Windows Setup.exe, universal DMG and the first Linux AppImage, built on electron-builder 26 (PR #1). v0.1.2/v0.1.3 were Linux-only drafts and are deleted. The paragraph below is the v0.1.1 snapshot.
 
 **Status:** v0.1.1 shipped — Win NSIS + Mac universal DMG live on GitHub Releases, trackport.app download buttons auto-fill via the GitHub API and route straight to the asset (no GitHub navigation on the user path). Repo is **public** under MIT. Support inbox `hello@trackport.app` wired via Cloudflare Email Routing → Gmail (inbound) + Resend SMTP (outbound). Site has a 6-entry Troubleshooting FAQ + a discreet Sponsor postscript. **In-app side, queued for v0.1.2:** a sync-error translator that turns raw `EPERM`/`EACCES`/etc. into friendly messages with "Why? →" deep-links into the matching FAQ entry, plus a native Help → Troubleshooting menu. 49 commits on `main`. **Spotify matcher arc 4/4 + Path B (PKCE pivot) + Path C (paste-list fallback) complete, smoke-tested end-to-end.** PKCE auth round-trips cleanly. The matcher's Spotify URL path is silently gated by Spotify Premium on the developer's account (`iamricardojam`) — every playlist endpoint returns 403 without it, including the dev's own playlists. **Decision: don't subscribe.** Ship the wall, let the in-app diagnostic surface Spotify's exact reason, point users at the Paste-track-list mode as the no-friction working path. See [memory: Spotify Premium gate](../../C:/Users/rimarques/.claude/projects/d--VisualStudioCode-TrackPort/memory/project_spotify_premium_gate.md).
 
@@ -270,18 +272,29 @@ Everything we can build for the first public posts is on `main`.
 - v0.1.4 on 2026-12-30: 31 × `Setup.exe`, 7 × `.dmg`, 18 × `.AppImage`
   (56 total, up from 4; includes any auto-updates and bots). 0 stars, no
   issues.
+- **Baseline for Show HN** (2026-12-30, after the v0.1.5 release): v0.1.5 has
+  3 × `Setup.exe`, 3 × `.dmg`, 3 × `.AppImage` (at least some are our own
+  release checks); v0.1.4 ended at 32 / 7 / 18. 0 stars.
 - Check again with:
   `gh api repos/alexandremarquesricardo-star/trackport/releases --jq '.[] | .tag_name, (.assets[] | "  \(.name) \(.download_count)")'`
 
 ### ⏭️ NEXT — launch
 
-1. **Show HN post — target Wed 2027-01-06, ~14:00 UTC.** (The original
-   2026-12-09 date passed without a post.) Drafts in
-   `docs/launch-kit.md` (technical hook: the Shokz transmission-time fsync
-   trick + the PKCE Spotify story). Tue/Wed morning ET gives the best
-   window. Be present for the first 3 hours to answer comments.
-2. **After:** re-run the download-count command above and compare with the
-   2026-12-30 numbers.
+Before posting (Ricardo):
+
+- [ ] Install v0.1.5 from trackport.app and sync a few songs to a real device.
+      Check the play order and that the support line appears. Not yet tested on
+      hardware, and the macOS and Linux builds haven't been opened.
+- [ ] Put the first comment below into your own words, especially the first
+      paragraph.
+
+On the day:
+
+- [ ] **Show HN post — Wed 2027-01-06, ~14:00 UTC** (9 am ET), with the text
+      below. Keep 3 hours free to answer comments. (The original 2026-12-09
+      date passed without a post.)
+- [ ] **After:** re-run the download-count command above and compare with the
+      Show HN baseline.
 
 Dropped 2026-12-30: the r/Shokz post and the Plausible `Sponsor Click` goal.
 
