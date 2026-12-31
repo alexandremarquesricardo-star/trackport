@@ -1,6 +1,6 @@
 appId: com.trackport.app
 productName: TrackPort
-copyright: Copyright (c) 2026 Ricardo Marques
+copyright: Copyright (c) 2026 RM Technology Services Ltd
 
 directories:
   output: release
@@ -28,7 +28,7 @@ win:
   # configured). Once a cert is in place, signtool runs and this is a no-op.
   verifyUpdateCodeSignature: false
   signtoolOptions:
-    publisherName: Ricardo Marques
+    publisherName: RM Technology Services Ltd
   artifactName: ${productName}-${version}-${arch}-Setup.${ext}
 
 nsis:

@@ -139,6 +139,6 @@ export function configureAboutPanel(): void {
     applicationName: APP_NAME,
     applicationVersion: app.getVersion(),
     version: app.getVersion(),
-    copyright: `Copyright © ${new Date().getFullYear()} ${APP_NAME}`,
+    copyright: `Copyright © ${new Date().getFullYear()} RM Technology Services Ltd`,
   });
 }

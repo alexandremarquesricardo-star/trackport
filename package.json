@@ -5,7 +5,7 @@
   "description": "Get your music from where it lives onto your offline device. Cross-platform sync tool for swim headphones, USB MP3 players, and similar offline audio devices.",
   "main": "./out/main/index.js",
   "author": {
-    "name": "Ricardo Marques"
+    "name": "RM Technology Services Ltd"
   },
   "license": "MIT",
   "homepage": "https://github.com/alexandremarquesricardo-star/trackport",
